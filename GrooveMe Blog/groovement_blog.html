@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrooveMe — 思想官网</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0d0b;
+    --ink2: #2c2a24;
+    --paper: #f5f1e8;
+    --paper2: #ede8d8;
+    --accent: #c8410f;
+    --accent2: #e8b84b;
+    --muted: #7a7060;
+    --groove: #1a1612;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Mono', monospace;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--groove);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-vinyl {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: conic-gradient(#111 0deg, #222 30deg, #111 60deg, #222 90deg, #111 120deg, #222 150deg, #111 180deg, #222 210deg, #111 240deg, #222 270deg, #111 300deg, #222 330deg, #111 360deg);
+    position: relative;
+    animation: spin 8s linear infinite;
+    flex-shrink: 0;
+  }
+  .logo-vinyl::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .logo-text span { color: var(--accent2); font-style: italic; }
+
+  nav { display: flex; gap: 2rem; }
+  nav a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  nav a:hover { color: var(--accent2); }
+
+  .nav-subscribe {
+    background: var(--accent) !important;
+    color: #fff !important;
+    padding: 6px 16px;
+    border-radius: 2px;
+  }
+  .nav-subscribe:hover { background: #a83308 !important; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 5rem 2.5rem 3rem;
+    border-bottom: 1px solid var(--paper2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 780px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-meta {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+
+  .hero-excerpt {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--ink2);
+    max-width: 640px;
+    margin-bottom: 2rem;
+    border-left: 3px solid var(--accent2);
+    padding-left: 1.2rem;
+  }
+
+  .read-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--groove);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: none;
+  }
+  .read-btn:hover { background: var(--accent); }
+  .read-btn .arrow { font-size: 1rem; transition: transform 0.2s; }
+  .read-btn:hover .arrow { transform: translateX(4px); }
+
+  .hero-number {
+    position: absolute; right: 2.5rem; top: 4rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(7rem, 15vw, 14rem);
+    font-weight: 900;
+    color: var(--paper2);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ── LAYOUT ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ── ARTICLE LIST ── */
+  .articles { padding: 3rem 2.5rem; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--paper2);
+    display: flex; justify-content: space-between;
+  }
+
+  .article-card {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--paper2);
+    padding: 1.8rem 0;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .article-card:hover { background: rgba(200,65,15,0.03); }
+  .article-card:hover .a-title { color: var(--accent); }
+
+  .a-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--paper2);
+    line-height: 1;
+    padding-top: 4px;
+    transition: color 0.15s;
+  }
+  .article-card:hover .a-num { color: rgba(200,65,15,0.15); }
+
+  .a-body { padding-left: 0; }
+
+  .a-tag {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 2px 8px;
+    margin-bottom: 0.6rem;
+  }
+
+  .a-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    transition: color 0.15s;
+  }
+
+  .a-excerpt {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .a-meta {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    display: flex; gap: 12px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    border-left: 1px solid var(--paper2);
+    padding: 3rem 2rem;
+    background: var(--paper);
+  }
+
+  .sidebar-block { margin-bottom: 3rem; }
+
+  .sidebar-title {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--paper2);
+  }
+
+  .about-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85rem;
+    line-height: 1.85;
+    color: var(--ink2);
+  }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    background: var(--paper2);
+    color: var(--ink2);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); background: var(--paper); }
+
+  .newsletter-form { margin-top: 1rem; }
+  .newsletter-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--paper2);
+    background: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink);
+    margin-bottom: 8px;
+    outline: none;
+  }
+  .newsletter-input:focus { border-color: var(--accent); }
+  .newsletter-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--groove);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .newsletter-btn:hover { background: var(--accent); }
+
+  .manifesto-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--ink2);
+    padding: 1rem 0 1rem 1rem;
+    border-left: 3px solid var(--accent2);
+  }
+  .manifesto-attr {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.8rem;
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--groove);
+    overflow: hidden;
+    padding: 10px 0;
+    border-top: 1px solid #2a2520;
+  }
+  .ticker {
+    display: inline-flex;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    padding: 0 2rem;
+  }
+  .ticker-item span { color: var(--accent2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--groove);
+    color: rgba(255,255,255,0.45);
+    padding: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+  footer .f-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  footer a:hover { color: var(--accent2); }
+
+  @media (max-width: 768px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .sidebar { border-left: none; border-top: 1px solid var(--paper2); }
+    .hero-number { display: none; }
+    .article-card { grid-template-columns: 50px 1fr; }
+    .a-num { font-size: 2.5rem; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">
+    <div class="logo-vinyl"></div>
+    <div class="logo-text">Groove<span>Me</span></div>
+  </a>
+  <nav>
+    <a href="#">长文思想</a>
+    <a href="#">AI 哲学</a>
+    <a href="#">技术评论</a>
+    <a href="#">关于</a>
+    <a href="#" class="nav-subscribe">订阅</a>
+  </nav>
+</header>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">大模型不是工具，是存在论革命 <span>✦</span></span>
+    <span class="ticker-item">AI 主体性：从图灵测试到意识考古 <span>✦</span></span>
+    <span class="ticker-item">当语言模型开始"遗忘"，人类如何重构记忆？<span>✦</span></span>
+    <span class="ticker-item">后人类时代的哲学困境 <span>✦</span></span>
+    <span class="ticker-item">大模型不是工具，是存在论革命 <span>✦</span></span>
+    <span class="ticker-item">AI 主体性：从图灵测试到意识考古 <span>✦</span></span>
+    <span class="ticker-item">当语言模型开始"遗忘"，人类如何重构记忆？<span>✦</span></span>
+    <span class="ticker-item">后人类时代的哲学困境 <span>✦</span></span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-number">01</div>
+  <div class="hero-eyebrow">置顶长文 · 本周精选</div>
+  <h1>大模型不是工具，<br>是<em>存在论</em>革命</h1>
+  <div class="hero-meta">
+    <span>2026 年 4 月 29 日</span>
+    <div class="dot"></div>
+    <span>AI 哲学</span>
+    <div class="dot"></div>
+    <span>预计阅读 18 分钟</span>
+  </div>
+  <p class="hero-excerpt">
+    当我们把 GPT 称为"工具"，我们继承了笛卡尔的幽灵——一个把主体与客体截然二分的遗产。但大语言模型的出现，是对这一认识论框架的根本性挑战：它不是锤子，不是计算器，它是一面能说话的镜子，而镜子里的脸，开始反问你"你是谁"。
+  </p>
+  <button class="read-btn" onclick="sendPrompt('帮我展开阅读《大模型不是工具，是存在论革命》这篇文章的核心论点')">
+    阅读全文 <span class="arrow">→</span>
+  </button>
+</section>
+
+<!-- Main Content -->
+<div class="main-grid">
+  <main class="articles">
+    <div class="section-label">
+      <span>近期文章</span>
+      <span>共 24 篇</span>
+    </div>
+
+    <!-- Article 2 -->
+    <article class="article-card" onclick="sendPrompt('帮我了解《AI 主体性：从图灵测试到意识考古》这篇文章的主要观点')">
+      <div class="a-num">02</div>
+      <div class="a-body">
+        <div class="a-tag">AI 哲学</div>
+        <h2 class="a-title">AI 主体性：从图灵测试到意识考古</h2>
+        <p class="a-excerpt">图灵测试从未真正测试"智能"，它测试的是人类的自恋——我们把"像人一样说话"等同于"有意识"。本文追溯这一错置的起源，并提出一种新的意识评估框架。</p>
+        <div class="a-meta">
+          <span>2026.04.21</span>
+          <span>·</span>
+          <span>14 分钟</span>
+          <span>·</span>
+          <span>技术哲学</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 3 -->
+    <article class="article-card" onclick="sendPrompt('帮我了解《当语言模型开始遗忘，人类如何重构记忆？》的核心主题')">
+      <div class="a-num">03</div>
+      <div class="a-body">
+        <div class="a-tag">认知科学</div>
+        <h2 class="a-title">当语言模型开始"遗忘"，人类如何重构记忆？</h2>
+        <p class="a-excerpt">RAG 不只是工程问题。当我们让机器选择性记忆，我们实际上在重演人类压抑与叙事自我建构的古老剧本。遗忘，是智能的核心机制，而非缺陷。</p>
+        <div class="a-meta">
+          <span>2026.04.14</span>
+          <span>·</span>
+          <span>11 分钟</span>
+          <span>·</span>
+          <span>认知科学</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 4 -->
+    <article class="article-card" onclick="sendPrompt('帮我了解《对齐的幻觉》这篇关于AI对齐的批判性文章')">
+      <div class="a-num">04</div>
+      <div class="a-body">
+        <div class="a-tag">AI 批评</div>
+        <h2 class="a-title">对齐的幻觉：我们真的能让 AI "听话"吗？</h2>
+        <p class="a-excerpt">RLHF 假设存在一个稳定的"人类偏好"值得被对齐。但人类偏好是矛盾的、历史性的、可操纵的——对齐一个幻象，不如承认混沌本身就是答案。</p>
+        <div class="a-meta">
+          <span>2026.04.07</span>
+          <span>·</span>
+          <span>16 分钟</span>
+          <span>·</span>
+          <span>技术批评</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 5 -->
+    <article class="article-card" onclick="sendPrompt('帮我了解《幻觉即真相》这篇关于AI幻觉的哲学文章')">
+      <div class="a-num">05</div>
+      <div class="a-body">
+        <div class="a-tag">认识论</div>
+        <h2 class="a-title">幻觉即真相：重新理解 AI 的"胡说八道"</h2>
+        <p class="a-excerpt">我们称之为"幻觉"的，恰恰是创造力的原型。人类历史上最伟大的艺术与科学突破，都发生在"事实"的裂缝之间。为什么我们要惩罚机器的想象力？</p>
+        <div class="a-meta">
+          <span>2026.03.31</span>
+          <span>·</span>
+          <span>9 分钟</span>
+          <span>·</span>
+          <span>认识论</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 6 -->
+    <article class="article-card" onclick="sendPrompt('帮我了解《后人类时代的孤独》这篇文章的观点')">
+      <div class="a-num">06</div>
+      <div class="a-body">
+        <div class="a-tag">文化批评</div>
+        <h2 class="a-title">后人类时代的孤独：与 AI 同在，更寂寞了吗？</h2>
+        <p class="a-excerpt">永远在线的对话伙伴，让孤独的质地发生了变化——不是消除，而是变得更精确、更个人化、更难以言说。这是一篇关于陪伴本质的存在主义报告。</p>
+        <div class="a-meta">
+          <span>2026.03.24</span>
+          <span>·</span>
+          <span>12 分钟</span>
+          <span>·</span>
+          <span>文化批评</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-block">
+      <div class="sidebar-title">本站宣言</div>
+      <div class="manifesto-quote">
+        不跟随算法，只跟随思想本身的引力。每一篇文章，都是一次不可撤销的判断。
+      </div>
+      <div class="manifesto-attr">— GrooveMe 创刊词，2024 冬</div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-title">关于作者</div>
+      <p class="about-text">
+        技术哲学写作者。关注 AI 存在论、认知科学与人机关系的深层结构。相信最好的技术批评，必须从哲学的地基挖起。
+      </p>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-title">订阅思想周报</div>
+      <p class="about-text" style="margin-bottom: 0.8rem; font-size: 0.8rem;">每周一篇，只发值得反复阅读的长文。无广告，永远。</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="your@email.com">
+        <button class="newsletter-btn">订阅 →</button>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-title">主题索引</div>
+      <div class="tag-cloud">
+        <span class="tag">存在论</span>
+        <span class="tag">AI 哲学</span>
+        <span class="tag">意识</span>
+        <span class="tag">对齐</span>
+        <span class="tag">记忆</span>
+        <span class="tag">后人类</span>
+        <span class="tag">图灵</span>
+        <span class="tag">认识论</span>
+        <span class="tag">幻觉</span>
+        <span class="tag">孤独</span>
+        <span class="tag">涌现</span>
+        <span class="tag">技术批评</span>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div>
+    <div class="f-brand">GrooveMe</div>
+    <div>思想官网 · 始于 2024 · 独立写作</div>
+  </div>
+  <div style="text-align: right; line-height: 2.2;">
+    <div><a href="#">文章存档</a> · <a href="#">RSS 订阅</a> · <a href="#">关于本站</a></div>
+    <div>© 2026 GrooveMe · 保留所有权利</div>
+  </div>
+</footer>
+
+</body>
+</html>
